@@ -48,6 +48,15 @@ Runs after processing the entire DOM inside the form or repeater element.
 ### Source
 https://github.com/Crocoblock/jetformbuilder/blob/dev/custom-render-states/assets/src/frontend/main/Observable.js#L79
 
+## `jet.fb.input.makeReactive`
+It is executed every time **after** initialization of any field.
+
+### Parameters
+- input [`InputData`](https://github.com/Crocoblock/jetformbuilder/blob/dev/custom-render-states/assets/src/frontend/main/inputs/InputData.js)
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/dev/custom-render-states/assets/src/frontend/main/inputs/InputData.js#L81
+
 # Filters
 
 ## `jet.fb.inputs`
