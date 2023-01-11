@@ -24,8 +24,8 @@ Table of Contents
   * [`jet-form-builder/editor-assets/before`](#jet-form-buildereditor-assetsbefore)
   * [`jet-form-builder/editor-assets/after`](#jet-form-buildereditor-assetsafter)
   * [`jet-form-builder/blocks/register`](#jet-form-builderblocksregister)
-  * [`jet-form-builder/custom-action/{$hook_name}`](#jet-form-builder)
-  * [`jet-fb/admin-pages/before-assets/{$current_page_slug}`](#jet-fb)
+  * [`jet-form-builder/custom-action/{$hook_name}`](#jet-form-buildercustom-actionhook_name)
+  * [`jet-fb/admin-pages/before-assets/{$current_page_slug}`](#jet-fbadmin-pagesbefore-assetscurrent_page_slug)
 * [Filters](#filters)
 
 # Actions
