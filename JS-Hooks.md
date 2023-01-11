@@ -4,6 +4,12 @@ Table of Contents
 * [Usage example](#usage-example)
 * [Actions](#actions)
   * [`jet.fb.observe.before`](#jetfbobservebefore)
+  * [`jet.fb.observe.after`](#jetfbobserveafter)
+  * [`jet.fb.input.makeReactive`](#jetfbinputmakeReactive)
+* [Filters](#filters)
+  * [`jet.fb.inputs`](#jetfbinputs)
+  * [`jet.fb.signals`](#jetfbsignals)
+
 
 # Usage example
 Internal JetFormBuilder hooks work with [wp-hooks](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-hooks/#api-usage) package
