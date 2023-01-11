@@ -1,5 +1,10 @@
 _They work only after the release of JetFormBuilder 3.0._
 
+Table of Contents
+* [Usage example](#usage-example)
+* [Actions](#actions)
+  * [`jet.fb.observe.before`](#jetfbobservebefore)
+
 # Usage example
 Internal JetFormBuilder hooks work with [wp-hooks](https://developer.wordpress.org/block-editor/reference-guides/packages/packages-hooks/#api-usage) package
 ```js
