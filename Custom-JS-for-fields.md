@@ -56,6 +56,7 @@ const {
       } = JetPlugins.hooks;
 
 const findClassName = item => item.includes( 'check-limit' );
+const limitCount    = 2;
 
 addAction(
 	'jet.fb.input.makeReactive',
@@ -73,16 +74,10 @@ addAction(
 			return;
 		}
 
-		// get limit count from classnames
-		const matchLimit = [ ...nodeMain.classList ].find(
-			findClassName,
-		).match( /\d$/g );
-
-		if ( !matchLimit?.length ) {
-			return;
-		}
-
-		const limitCount = +matchLimit[ 0 ];
+		const wrapper     = nodeMain.closest( '.jet-form-builder-row' );
+		const messageNode = document.createElement( 'div' );
+		messageNode.classList.add( 'warning-text' );
+		messageNode.innerText = 'You cant select more';
 
 		// triggered at each change of the value
 		input.watch( () => {
@@ -96,6 +91,13 @@ addAction(
 				}
 
 				node.disabled = isFull;
+			}
+
+			if ( isFull ) {
+				wrapper.append( messageNode );
+			}
+			else {
+				messageNode.remove();
 			}
 		} );
 	},
