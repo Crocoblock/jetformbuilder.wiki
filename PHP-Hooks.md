@@ -31,36 +31,354 @@ Table of Contents
 # Actions
 
 ## `jet-form-builder/before-init`
+Executed before plugin initialization on hook `after_setup_theme` with priority 0.
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/before-init',
+	function() {
+		// your code
+	}
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/plugin.php#L210
 
 ## `jet-form-builder/after-init`
+Executed after plugin initialization on hook `after_setup_theme` with priority 0.
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/after-init',
+	function() {
+		// your code
+	}
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/plugin.php#L214
 
 ## `jet-form-builder/form-handler/before-send`
+It is performed before the execution of all actions in the normal submission of the form. In other words, before running the event `DEFAULT.PROCESS`
+
+### Parameters
+* $handler [`\Jet_Form_Builder\Form_Handler`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/form-handler.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/form-handler/before-send',
+	/**
+	 * @var \Jet_Form_Builder\Form_Handler $handler
+	 */
+	function( $handler ) {
+		// your code
+	},
+	10,
+	1
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/form-handler.php#L295
 
 ## `jet-form-builder/form-handler/after-send`
+It is executed after all actions are executed during the normal submission of the form. In other words, after running the `DEFAULT.REQUIRED` event
+
+### Parameters
+* $handler [`\Jet_Form_Builder\Form_Handler`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/form-handler.php)
+* $is_success `boolean` (The result of form processing)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/form-handler/after-send',
+	/**
+	 * @var \Jet_Form_Builder\Form_Handler $handler
+	 */
+	function( $handler, bool $is_success ) {
+		// your code
+	},
+	10,
+	2
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/form-handler.php#L338
 
 ## `jet-form-builder/before-trigger-event`
+It is executed before starting the actions that belong to the event passed in the first parameter.
+
+### Parameters
+* $event [`\Jet_Form_Builder\Actions\Events\Base_Event`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/events/base-event.php) (This will be an object, a class that extends from Base_Event)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/before-trigger-event',
+	/**
+	 * @var \Jet_Form_Builder\Actions\Events\Base_Event $event
+	 */
+	function( $event ) {
+		// your code
+	},
+	10,
+	1
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/events-manager.php#L71
 
 ## `jet-form-builder/after-trigger-event`
+Executed after launching the actions that belong to the event passed in the first parameter.\
+**Note**: _if one of the actions returns an error (exception) during execution, this hook will not be executed._ 
+
+### Parameters
+* $event [`\Jet_Form_Builder\Actions\Events\Base_Event`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/events/base-event.php) (This will be an object, a class that extends from Base_Event)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/after-trigger-event',
+	/**
+	 * @var \Jet_Form_Builder\Actions\Events\Base_Event $event
+	 */
+	function( $event ) {
+		// your code
+	},
+	10,
+	1
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/events-manager.php#L73
 
 ## `jet-form-builder/actions/before-send`
+Analogue of [`jet-form-builder/before-trigger-event`](#jet-form-builderbefore-trigger-event). But this hook is executed only on the `DEFAULT.PROCESS` event.
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/actions/before-send',
+	function() {
+		// your code
+	}
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/events/default-process/default-process-executor.php#L16
 
 ## `jet-form-builder/actions/after-send`
+Analogue of [`jet-form-builder/after-trigger-event`](#jet-form-builderafter-trigger-event). But this hook is executed only on the `DEFAULT.PROCESS` event.\
+**Note**: _if one of the actions returns an error (exception) during execution, this hook will not be executed._ 
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/actions/after-send',
+	function() {
+		// your code
+	}
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/events/default-process/default-process-executor.php#L22
 
 ## `jet-form-builder/actions/register`
+It is performed after registration of all actions on hook `init` with priority `99`.\ 
+Usually used to register additional actions with `$manager->register_action_type( $action_instance )`
+
+### Parameters
+* $manager [`\Jet_Form_Builder\Actions\Manager`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/manager.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/actions/register',
+	/**
+	 * @var \Jet_Form_Builder\Actions\Manager $manager
+	 */
+	function( $manager ) {
+		// your code
+	},
+	10,
+	1
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/manager.php#L56
 
 ## `jet-form-builder/action/after-post-insert`
+Executed after creating a new post through the Insert/Update Post action.
+
+### Parameters
+* $action [`\Jet_Form_Builder\Actions\Types\Base`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/types/base.php)
+(This will be an object, a class that extends from Base)
+* $handler [`\Jet_Form_Builder\Actions\Action_Handler`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/action-handler.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/action/after-post-insert',
+	/**
+	 * @var \Jet_Form_Builder\Actions\Types\Base $action
+	 * @var \Jet_Form_Builder\Actions\Action_Handler $handler
+	 */
+	function( $action, $handler ) {
+		// Get the inserted post ID
+		$ID = $handler->get_inserted_post_id( $action->_id );
+
+		// your code
+	},
+	10,
+	2
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/methods/post-modification/base-post-action.php#L26
 
 ## `jet-form-builder/action/after-post-update`
+Executed after updating the post through the Insert/Update Post action.
 
-## `jet-form-builder/action/insert-post/pre-check`
+### Parameters
+* $action [`\Jet_Form_Builder\Actions\Types\Base`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/types/base.php)
+(This will be an object, a class that extends from Base)
+* $handler [`\Jet_Form_Builder\Actions\Action_Handler`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/action-handler.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/action/after-post-insert',
+	/**
+	 * @var \Jet_Form_Builder\Actions\Types\Base $action
+	 * @var \Jet_Form_Builder\Actions\Action_Handler $handler
+	 */
+	function( $action, $handler ) {
+		// Get the inserted post ID
+		$ID = $handler->get_inserted_post_id( $action->_id );
+
+		// your code
+	},
+	10,
+	2
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/methods/post-modification/base-post-action.php#L26
 
 ## `jet-form-builder/before-start-form-row`
+It is executed before rendering the markup with the opening `div` tag for each field.\ 
+This element can be accessed using the `jet-form-builder-row` or `field-type-{$block_type}` class
+
+### Parameters
+* $block [`\Jet_Form_Builder\Blocks\Types\Base`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/before-start-form-row',
+	/**
+	 * @var \Jet_Form_Builder\Blocks\Types\Base $block
+	 */
+	function( $block ) {
+		// you could use "echo" or "$block->add_attribute" here
+		// echo will add content outside the `div`
+	},
+	10,
+	1
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php#L578
 
 ## `jet-form-builder/after-start-form-row`
+It is executed after rendering the markup with the opening `div` tag for each field.\ 
+This element can be accessed using the `jet-form-builder-row` or `field-type-{$block_type}` class
+
+### Parameters
+* $block [`\Jet_Form_Builder\Blocks\Types\Base`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/after-start-form-row',
+	/**
+	 * @var \Jet_Form_Builder\Blocks\Types\Base $block
+	 */
+	function( $block ) {
+		// you could use "echo" or "$block->add_attribute" here
+		// echo will add content inside the `div`
+	},
+	10,
+	1
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php#L578
 
 ## `jet-form-builder/before-end-form-row`
+Executed before rendering the markup with the closing `div` tag for each field that opens on the [`jet-form-builder/before-start-form-row`](#jet-form-builderbefore-start-form-row) hook
+
+### Parameters
+* $block [`\Jet_Form_Builder\Blocks\Types\Base`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/before-end-form-row',
+	/**
+	 * @var \Jet_Form_Builder\Blocks\Types\Base $block
+	 */
+	function( $block ) {
+		// you could use "echo" here
+		// echo will add content inside the `div`
+	},
+	10,
+	1
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php#L603
 
 ## `jet-form-builder/after-end-form-row`
+Executed after rendering the markup with the closing `div` tag for each field that opens on the [`jet-form-builder/before-start-form-row`](#jet-form-builderbefore-start-form-row) hook
+
+### Parameters
+* $block [`\Jet_Form_Builder\Blocks\Types\Base`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/after-end-form-row',
+	/**
+	 * @var \Jet_Form_Builder\Blocks\Types\Base $block
+	 */
+	function( $block ) {
+		// you could use "echo" here
+		// echo will add content outside the `div`
+	},
+	10,
+	1
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php#L607
 
 ## `jet-form-builder/inserted-attachment`
 
@@ -103,6 +421,16 @@ Table of Contents
 ## `jet-form-builder/action/insert-post/modifiers` 
 
 ## `jet-form-builder/post-modifier/object-properties`
+
+## `jet-form-builder/action/insert-post/pre-check`
+
+### Parameters
+* $can_be_inserted `bool`
+* $postarr `array` (arguments for [wp_insert_post](https://developer.wordpress.org/reference/functions/wp_insert_post/#parameters))
+* $action [`\Jet_Form_Builder\Actions\Types\Insert_Post`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/types/insert-post.php)
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/methods/post-modification/base-post-action.php#L34
 
 ## `jet-form-builder/action/webhook/request-args`
 
