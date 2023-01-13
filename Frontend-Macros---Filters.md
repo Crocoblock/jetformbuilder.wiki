@@ -28,25 +28,90 @@ If the macro returns an empty value, the filter will return the value passed in 
 ### Arguments
 Any argument, except for the parentheses `(` and `)`
 
+### Example
+
+Macro string:
+```
+Value from field is: %field_name|isEmpty(empty)%
+```
+
+Result if `field_name` is empty:
+```
+Value from field is: empty
+```
+
+Result if `field_name` is filled with value "123"
+```
+Value from field is: 123
+```
+
 ## length
 Returns the length of the string or array
-  
+
+### Example
+
+Macro string:
+```
+Number of charatcers from field is: %field_name|length%
+```
+
+Result if `field_name` is filled with value "123"
+```
+Number of charatcers from field is: 3
+```
+
 ## T
 Returns the time stamp. Usually used in conjunction with Date & Datetime and Time Field.
-For example
 
-* for Date field with value `2022-10-22` it will return `1666386000000`
-* for Datetime field with value `2022-10-22T17:49` it will return `1666450140000`
-* for the Time field with value `17:49` it will return 1666018173371. This is today's date with a modified time.
+### Example
+
+For Date Field
+```
+%date_field|T%
+```
+
+Result if `date_field` is filled with value "2022-10-22"
+```
+1666386000000
+```
+
+For Datetime Field
+```
+%datetime_field|T%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1666450140000
+```
+
+For Time Field
+```
+%time_field|T%
+```
+
+Result if `time_field` is filled with value "17:49" and today is 2022-10-22. (Today's date is taken as a basis.)
+```
+1666018173371
+```
 
 ## toDate
 Gets a timestamp from the macro and formats it according to the Date field format
 
+### Example
+https://github.com/Crocoblock/jetformbuilder/wiki/Frontend-Macros---External-Macros#ctcurrentdate
+
 ## toDateTime
 Gets a timestamp from the macro and formats it according to the Datetime field format
 
+### Example
+https://github.com/Crocoblock/jetformbuilder/wiki/Frontend-Macros---External-Macros#ctcurrentdate
+
 ## toTime
 Gets a timestamp from the macro and formats it according to the Time field format
+
+### Example
+https://github.com/Crocoblock/jetformbuilder/wiki/Frontend-Macros---External-Macros#ctcurrentdate
 
 ## addMin
 Adds minutes via an argument to a macro that returns a date or timestamp
