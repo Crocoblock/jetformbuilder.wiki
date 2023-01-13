@@ -37,6 +37,26 @@
 * [`setYear`](#setyear)
 </details>
 
+# Macros
+
+## `%CT::CurrentDate%`
+Returns the timestamp. This is a replacement for [`Date.now()`](https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Date/now)
+
+## `%CT::Min_In_Sec%`
+Returns the number of milliseconds in one minute
+
+## `%CT::Hour_In_Sec%`
+Returns the number of milliseconds in one hour
+
+## `%CT::Day_In_Sec%`
+Returns the number of milliseconds in one day
+
+## `%CT::Month_In_Sec%`
+Returns the number of milliseconds in one month
+
+## `%CT::Year_In_Sec%`
+Returns the number of milliseconds in one year
+
 # Filters
 
 ## ifEmpty
@@ -49,7 +69,12 @@ Any argument, except for the parentheses `(` and `)`
 Returns the length of the string or array
   
 ## T
-Returns a timestamp
+Returns the time stamp. Usually used in conjunction with Date & Datetime and Time Field.
+For example
+
+* for Date field with value `2022-10-22` it will return `1666386000000`
+* for Datetime field with value `2022-10-22T17:49` it will return `1666450140000`
+* for the Time field with value `17:49` it will return 1666018173371. This is today's date with a modified time.
 
 ## toDate
 Gets a timestamp from the macro and formats it according to the Date field format
