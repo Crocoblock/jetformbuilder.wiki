@@ -16,15 +16,27 @@ For Date Field. **_Quotation marks are required_**
 ```js
 '%CT::CurrentDate|toDate%'
 ```
+Result
+```js
+'2022-10-22'
+```
 
 For Datetime Field. **_Quotation marks are required_**
 ```js
 '%CT::CurrentDate|toDateTime%'
 ```
+Result
+```js
+'2022-10-22T17:49'
+```
 
 For Time Field. **_Quotation marks are required_**
 ```js
 '%CT::CurrentDate|toTime%'
+```
+Result
+```js
+'17:49'
 ```
 
 ## `%CT::Min_In_Sec%`
