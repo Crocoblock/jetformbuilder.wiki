@@ -120,11 +120,11 @@ At this step, we can see that our code does not work at all, because we add a "h
 At first glance, it seems that jQuery.on should help, but it does not. Let's see why.
 Replace 
 ```js
-$( '.my_input_checkbox' ).click( function () { // code } );
+$( '.my_input_checkbox' ).click( function () { /* code */ } );
 ``` 
 with 
 ```js
-jQuery( document ).on( 'click', '.my_input_checkbox', function () { // Move the code without changes } );
+jQuery( document ).on( 'click', '.my_input_checkbox', function () { /* Move the code without changes */ } );
 ```
 
 And here is a bottleneck because of the local variable `checkedCount`. We have only one variable for the whole script and when adding a new repeater item, we will no longer be able to select checkboxes.
