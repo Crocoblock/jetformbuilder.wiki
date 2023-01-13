@@ -1,4 +1,4 @@
-Table of Contents
+# Table of Contents
 * [Actions](#actions)
   * [`jet-form-builder/before-init`](#jet-form-builderbefore-init)
   * [`jet-form-builder/after-init`](#jet-form-builderafter-init)
@@ -11,7 +11,6 @@ Table of Contents
   * [`jet-form-builder/actions/register`](#jet-form-builderactionsregister)
   * [`jet-form-builder/action/after-post-insert`](#jet-form-builderactionafter-post-insert)
   * [`jet-form-builder/action/after-post-update`](#jet-form-builderactionafter-post-update)
-  * [`jet-form-builder/action/insert-post/pre-check`](#jet-form-builderactioninsert-postpre-check)
   * [`jet-form-builder/before-start-form-row`](#jet-form-builderbefore-start-form-row)
   * [`jet-form-builder/after-start-form-row`](#jet-form-builderafter-start-form-row)
   * [`jet-form-builder/before-end-form-row`](#jet-form-builderbefore-end-form-row)
@@ -27,6 +26,7 @@ Table of Contents
   * [`jet-form-builder/custom-action/{$hook_name}`](#jet-form-buildercustom-actionhook_name)
   * [`jet-fb/admin-pages/before-assets/{$current_page_slug}`](#jet-fbadmin-pagesbefore-assetscurrent_page_slug)
 * [Filters](#filters)
+  * [`jet-form-builder/action/insert-post/pre-check`](#jet-form-builderactioninsert-postpre-check)
 
 # Actions
 
@@ -381,10 +381,63 @@ add_action(
 https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php#L607
 
 ## `jet-form-builder/inserted-attachment`
+Executed after adding an attachment, namely `wp_insert_attachment`
+
+### Parameters
+* $uploaded [`\Jet_Form_Builder\Classes\Resources\Uploaded_File`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/classes/resources/uploaded-file.php)
+* $file_uploader [`\Jet_Form_Builder\Request\File_Uploader`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/request/file-uploader.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/inserted-attachment',
+	/**
+	 * @var \Jet_Form_Builder\Classes\Resources\Uploaded_File $uploaded
+	 * @var \Jet_Form_Builder\Request\File_Uploader $file_uploader
+	 */
+	function( $uploaded, $file_uploader ) {
+		// your code
+		$attachment_ID = $uploaded->get_attachment_id();
+	},
+	10,
+	2
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/request/file-uploader.php#L104
 
 ## `jet-form-builder/gateways/register`
+It is launched after the installation of basic payment gateways. Currently it is only PayPal.\
+Runs on the `init` hook.\
+You can register your own gateway on it. A full example of how to do it can be found here https://github.com/girafffee/jfb-custom-gateway
+
+### Parameters
+* $manager [`\Jet_Form_Builder\Gateways\Gateway_Manager`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/gateways/gateway-manager.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/gateways/register',
+	/**
+	 * Full example here
+	 * @link https://github.com/girafffee/jfb-custom-gateway
+	 * 
+	 * @var \Jet_Form_Builder\Gateways\Gateway_Manager $manager
+	 */
+	function( $manager ) {
+		// your code
+	},
+	10,
+	2
+);
+```
+
+### Source 
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/gateways/gateway-manager.php#L112
 
 ## `jet-form-builder/gateways/before-send`
+It is launched after passing the payment gateway. Event trigger `GATEWAY.SUCCESS` or `GATEWAY.FAILED` occurs before this hook.
 
 ## `jet-form-builder/action/webhook/response`
 
