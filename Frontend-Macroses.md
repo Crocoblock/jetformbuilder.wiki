@@ -1,0 +1,44 @@
+# Table of Contents
+* Macros
+  * [`%CT::CurrentDate%`](#)
+  * [`%CT::Day_In_Sec%`](#)
+  * [`%CT::Hour_In_Sec%`](#)
+  * [`%CT::Min_In_Sec%`](#)
+  * [`%CT::Month_In_Sec%`](#)
+  * [`%CT::Year_In_Sec%`](#)
+* Filters
+  * [`ifEmpty`](#ifempty)
+  * [`length`](#length)
+  * [`T`](#t)
+  * [`toDate`](#todate)
+  * [`toDateTime`](#todatetime)
+  * [`toTime`](#totime)
+  * [`addMin`](#addmin)
+  * [`addHour`](#addhour)
+  * [``](#)
+  * [``](#)
+  * [``](#)
+
+Name | Description | Arguments
+-- | -- | --
+ifEmpty | If the macro returns an empty value, the filter will return the value passed in the argument | Any argument, except for the parentheses "(" and ")"
+length | Returns the length of the string or array | ⛔
+T | Returns a timestamp | ⛔
+toDate | Gets a timestamp from the macro and formats it according to the Date field format | ⛔
+toDateTime | Gets a timestamp from the macro and formats it according to the Datetime field format | ⛔
+toTime | Gets a timestamp from the macro and formats it according to the Time field format | ⛔
+addMin | Adds minutes via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will add 1 minute
+addHour | Adds hours via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will add 1 hour
+addDay | Adds days via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will add 1 day
+addMonth | Adds months via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will add 1 month
+addYear | Adds years via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will add 1 year
+subMin | Subtracts minutes via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will subtract 1 minute
+subHour | Subtracts hours via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will subtract 1 hour
+subDay | Subtracts days via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will subtract 1 day
+subMonth | Subtracts months via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will subtract 1 month
+subYear | Subtracts years via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will subtract 1 year
+setMin | Sets a minute via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will set 0 minute
+setHour | Sets an hour via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will set 0 hour
+setDay | Sets a day via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will set 1 day
+setMonth | Sets a month via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will set 1 month
+setYear | Sets a year via an argument to a macro that returns a date or timestamp | Integer only. If no argument is passed, the filter will return the value without changes
