@@ -10,18 +10,70 @@
 ## `%CT::CurrentDate%`
 Returns the timestamp. This is a replacement for [`Date.now()`](https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Global_Objects/Date/now)
 
+### Example
+
+For Date Field. **_Quotation marks are required_**
+```js
+'%CT::CurrentDate|toDate%'
+```
+
+For Datetime Field. **_Quotation marks are required_**
+```js
+'%CT::CurrentDate|toDateTime%'
+```
+
+For Time Field. **_Quotation marks are required_**
+```js
+'%CT::CurrentDate|toTime%'
+```
+
 ## `%CT::Min_In_Sec%`
-Returns the number of milliseconds in one minute
+Returns the number of milliseconds in one minute.
+
+### Example
+
+Getting the difference between dates in minutes.
+```
+(%some_date_field|T% - %another_date_field|T%) / %CT::Min_In_Sec%
+```
 
 ## `%CT::Hour_In_Sec%`
 Returns the number of milliseconds in one hour
 
+### Example
+
+Getting the difference between dates in hours.
+```
+(%some_date_field|T% - %another_date_field|T%) / %CT::Hour_In_Sec%
+```
+
 ## `%CT::Day_In_Sec%`
 Returns the number of milliseconds in one day
+
+### Example
+
+Getting the difference between dates in days.
+```
+(%some_date_field|T% - %another_date_field|T%) / %CT::Day_In_Sec%
+```
 
 ## `%CT::Month_In_Sec%`
 Returns the number of milliseconds in one month
 
+### Example
+
+Getting the difference between dates in months.
+```
+(%some_date_field|T% - %another_date_field|T%) / %CT::Month_In_Sec%
+```
+
 ## `%CT::Year_In_Sec%`
 Returns the number of milliseconds in one year
+
+### Example
+
+Getting the difference between dates in years.
+```
+(%some_date_field|T% - %another_date_field|T%) / %CT::Year_In_Sec%
+```
 
