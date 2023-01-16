@@ -119,11 +119,33 @@ Adds minutes via an argument to a macro that returns a date or timestamp
 ### Arguments
 Integer only. If no argument is passed, the filter will add **1 minute**
 
+### Example
+Macro string:
+```
+%datetime_field|addMin(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1666450440000
+```
+
 ## addHour 
 Adds hours via an argument to a macro that returns a date or timestamp
 
 ### Arguments
 Integer only. If no argument is passed, the filter will add **1 hour**
+
+### Example
+Macro string:
+```
+%datetime_field|addHour(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1666468140000
+```
 
 ## addDay
 Adds days via an argument to a macro that returns a date or timestamp
@@ -131,47 +153,135 @@ Adds days via an argument to a macro that returns a date or timestamp
 ### Arguments
 Integer only. If no argument is passed, the filter will add 1 day
 
+### Example
+Macro string:
+```
+%datetime_field|addDay(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1666882140000
+```
+
 ## addMonth
 Adds months via an argument to a macro that returns a date or timestamp
 
 ### Arguments
-Integer only. If no argument is passed, the filter will add 1 month
+Integer only. If no argument is passed, the filter will add **1 month**
+
+### Example
+Macro string:
+```
+%datetime_field|addMonth(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1647964140000
+```
 
 ## addYear
 Adds years via an argument to a macro that returns a date or timestamp
 
 ### Arguments
-Integer only. If no argument is passed, the filter will add 1 year
+Integer only. If no argument is passed, the filter will add **1 year**
+
+### Example
+Macro string:
+```
+%datetime_field|addYear(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1824216540000
+```
 
 ## subMin
 Subtracts minutes via an argument to a macro that returns a date or timestamp
 
 ### Arguments
-Integer only. If no argument is passed, the filter will subtract 1 minute
+Integer only. If no argument is passed, the filter will subtract **1 minute**
+
+### Example
+Macro string:
+```
+%datetime_field|subMin(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1666449840000
+```
 
 ## subHour
 Subtracts hours via an argument to a macro that returns a date or timestamp
 
 ### Arguments
-Integer only. If no argument is passed, the filter will subtract 1 hour
+Integer only. If no argument is passed, the filter will subtract **1 hour**
+
+### Example
+Macro string:
+```
+%datetime_field|subHour(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1666432140000
+```
 
 ## subDay
 Subtracts days via an argument to a macro that returns a date or timestamp
 
 ### Arguments
-Integer only. If no argument is passed, the filter will subtract 1 day
+Integer only. If no argument is passed, the filter will subtract **1 day**
+
+### Example
+Macro string:
+```
+%datetime_field|subDay(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1666018140000
+```
 
 ## subMonth
 Subtracts montha via an argument to a macro that returns a date or timestamp
 
 ### Arguments
-Integer only. If no argument is passed, the filter will subtract 1 month
+Integer only. If no argument is passed, the filter will subtract **1 month**
+
+### Example
+Macro string:
+```
+%datetime_field|subMonth(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1653230940000
+```
 
 ## subYear
 Subtracts years via an argument to a macro that returns a date or timestamp
 
 ### Arguments
-Integer only. If no argument is passed, the filter will subtract 1 year
+Integer only. If no argument is passed, the filter will subtract **1 year**
+
+### Example
+Macro string:
+```
+%datetime_field|subYear(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1508683740000
+```
 
 ## setMin
 Sets a minute via an argument to a macro that returns a date or timestamp
@@ -179,11 +289,33 @@ Sets a minute via an argument to a macro that returns a date or timestamp
 ### Arguments
 Integer only. If no argument is passed, the filter will set 0 minute
 
+### Example
+Macro string:
+```
+%datetime_field|setMin(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1666447500000
+```
+
 ## setHour
 Sets a hour via an argument to a macro that returns a date or timestamp
 
 ### Arguments
 Integer only. If no argument is passed, the filter will set 0 hour
+
+### Example
+Macro string:
+```
+%datetime_field|setHour(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1666406940000
+```
 
 ## setDay
 Sets a day via an argument to a macro that returns a date or timestamp
@@ -191,14 +323,47 @@ Sets a day via an argument to a macro that returns a date or timestamp
 ### Arguments
 Integer only. If no argument is passed, the filter will set 1 day
 
+### Example
+Macro string:
+```
+%datetime_field|setDay(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1664981340000
+```
+
 ## setMonth
 Sets a month via an argument to a macro that returns a date or timestamp
 
 ### Arguments
 Integer only. If no argument is passed, the filter will set 1 month
 
+### Example
+Macro string:
+```
+%datetime_field|setMonth(5)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1664981340000
+```
+
 ## setYear
 Sets a year via an argument to a macro that returns a date or timestamp
 
 ### Arguments
 Integer only. If no argument is passed, the filter will return the value without changes
+
+### Example
+Macro string:
+```
+%datetime_field|setYear(2017)%
+```
+
+Result if `datetime_field` is filled with value "2022-10-22T17:49"
+```
+1508683740000
+```
