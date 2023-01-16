@@ -1,13 +1,25 @@
 # Table of Contents
 
-* [`min`](#min)
-* [`max`](#max)
-* [`minLength`](#minlength)
-* [`maxLength`](#maxlength)
-* [`remaining`](#remaining)
-* [`max_files`](#max_files)
-* [`max_size`](#max_size)
-* [`file_ext`](#file_ext)
+* [`Introduction`](#introduction)
+* [`Attributes`](#attributes)
+  * [`min`](#min)
+  * [`max`](#max)
+  * [`minLength`](#minlength)
+  * [`maxLength`](#maxlength)
+  * [`remaining`](#remaining)
+  * [`max_files`](#max_files)
+  * [`max_size`](#max_size)
+  * [`file_ext`](#file_ext)
+
+
+# Introduction
+JetFormbuilder offers its own API for managing field attributes. Each of the attributes uses the [reactivity mechanism](https://github.com/Crocoblock/jetformbuilder/wiki/Understanding-reactivity).
+
+Now attributes can be used in formulas to Calculated Field, and in messages to constraints.
+To do this, you need to write as follows: `%text_field(minLength)%`. Where `text_field` is the name of the field, and `minLength` is the name of the attribute.
+And reactivity plays its role in the case if you change the value of this attribute through custom code.
+
+# Attributes
 
 ## `min`
 Returns the minimum number. Value from the option "Min value".
