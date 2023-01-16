@@ -1,26 +1,40 @@
 # Table of Contents
 
-* [`ifEmpty`](#ifempty)
-* [`length`](#length)
-* [`T`](#t)
-* [`toDate`](#todate)
-* [`toDateTime`](#todatetime)
-* [`toTime`](#totime)
-* [`addMin`](#addmin)
-* [`addHour`](#addhour)
-* [`addDay`](#addday)
-* [`addMonth`](#addmonth)
-* [`addYear`](#addyear)
-* [`subMin`](#submin)
-* [`subHour`](#subhour)
-* [`subDay`](#subday)
-* [`subMonth`](#submonth)
-* [`subYear`](#subyear)
-* [`setMin`](#setmin)
-* [`setHour`](#sethour)
-* [`subDay`](#subday)
-* [`setMonth`](#setmonth)
-* [`setYear`](#setyear)
+* [`Introduction`](#introduction)
+* [`Filters`](#filters)
+  * [`ifEmpty`](#ifempty)
+  * [`length`](#length)
+  * [`T`](#t)
+  * [`toDate`](#todate)
+  * [`toDateTime`](#todatetime)
+  * [`toTime`](#totime)
+  * [`addMin`](#addmin)
+  * [`addHour`](#addhour)
+  * [`addDay`](#addday)
+  * [`addMonth`](#addmonth)
+  * [`addYear`](#addyear)
+  * [`subMin`](#submin)
+  * [`subHour`](#subhour)
+  * [`subDay`](#subday)
+  * [`subMonth`](#submonth)
+  * [`subYear`](#subyear)
+  * [`setMin`](#setmin)
+  * [`setHour`](#sethour)
+  * [`subDay`](#subday)
+  * [`setMonth`](#setmonth)
+  * [`setYear`](#setyear)
+
+# Introduction
+The filters listed below work on one main principle: take a value from a macro -> return the changed value.\
+Some filters may support an argument, such as `ifEmpty`, and some may not, such as `length`.
+
+Here are some examples of their application: 
+
+* `%login|length%` - Getting the length of a value from the `login` field;
+* `%login|ifEmpty(empty)%` - Getting the value from the login field. If it is empty, then we get the value "empty";
+* `%date_field|addDay(5)|addHour(3)|toDate%` - Getting the value from the date field -> adding 5 days -> adding 3 hours -> formatting the timestamp to the value for the Date Field;
+
+# Filters
 
 ## ifEmpty
 If the macro returns an empty value, the filter will return the value passed in the argument
