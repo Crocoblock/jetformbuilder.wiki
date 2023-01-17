@@ -662,6 +662,58 @@ https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/pages/page
 
 ## `jet-form-builder/custom-macro`
 
+## `jet-form-builder/editor/hidden-field/config`
+Must return an object listing the available functions for the "Field Value" option in the Hidden Field.
+
+### Parameters
+* $config `array` 
+
+### Usage
+```php
+add_filter(
+	'jet-form-builder/editor/hidden-field/config',
+	function ( array $config ) {
+		$config['sources'][] = array(
+			'value' => 'custom_value',
+			'label' => __( 'My custom value', 'jet-form-builder' ),
+		);
+
+		return $config;
+	}
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/hidden-field.php#L338
+
+## `jet-form-builder/fields/hidden-field/value-cb`
+Must return a function that at some point returns some value for a hidden form field.
+
+### Parameters
+* $callback `false|callable`
+* $field_value `string` (slug of field value) 
+
+### Usage
+```php
+add_filter(
+	'jet-form-builder/fields/hidden-field/value-cb',
+	function ( $callback, $field_value ) {
+		if ( 'custom_value' !== $field_value ) {
+			return $callback;
+		}
+
+		return function () {
+			return 'value_for_hidden_field';
+		};
+	},
+	10,
+	2
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/hidden-field.php#L97
+
 ## `jet-form-builder/send-email/template-repeater`
 
 ## `jet-form-builder/action/insert-post/modifiers` 
