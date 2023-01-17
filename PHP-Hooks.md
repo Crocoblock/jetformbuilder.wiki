@@ -440,10 +440,83 @@ https://github.com/Crocoblock/jetformbuilder/blob/main/includes/gateways/gateway
 It is launched after passing the payment gateway. Event trigger `GATEWAY.SUCCESS` or `GATEWAY.FAILED` occurs before this hook.
 
 ## `jet-form-builder/action/webhook/response`
+Runs after executing [wp_remote_post](https://developer.wordpress.org/reference/functions/wp_remote_post/) if the result did not return [WP_Error](https://developer.wordpress.org/reference/classes/wp_error/).
+
+### Parameters
+* $response `array` (response from wp_remote_post)
+* $settings `array` (settings of current action)
+* $action [`\Jet_Form_Builder\Actions\Types\Base`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/types/base.php) (Call_Webhook instance)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/action/webhook/response',
+	/**
+	 * @var array $response
+         * @var array $settings
+	 * @var \Jet_Form_Builder\Actions\Types\Base $action
+	 */
+	function( $action, $handler ) {
+		// your code
+	},
+	10,
+	3
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/types/call-webhook.php#L72
 
 ## `jet-form-builder/editor-package/before`
+Runs before enqueuing package scripts on the edit page of the form. At this point, the JetFormBuilder has not added any scripts to the queue
+
+### Parameters
+* $editor [`\Jet_Form_Builder\Admin\Editor`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/editor.php)
+* $handle `string` ('jet-form-builder-editor-package')
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/editor-package/before',
+	/**
+	 * @var \Jet_Form_Builder\Admin\Editor $editor
+         * @var string $handle
+	 */
+	function( $editor, $handle ) {
+		// your code
+	},
+	10,
+	2
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/editor.php#L315
 
 ## `jet-form-builder/editor-assets/before`
+
+### Parameters
+* $editor [`\Jet_Form_Builder\Admin\Editor`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/editor.php)
+* $handle `string` ('jet-form-builder-editor-package')
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/editor-package/before',
+	/**
+	 * @var \Jet_Form_Builder\Admin\Editor $editor
+         * @var string $handle
+	 */
+	function( $editor, $handle ) {
+		// your code
+	},
+	10,
+	2
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/editor.php#L350
 
 ## `jet-form-builder/editor-assets/after`
 
