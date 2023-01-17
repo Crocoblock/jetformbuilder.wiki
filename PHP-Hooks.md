@@ -494,15 +494,16 @@ add_action(
 https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/editor.php#L315
 
 ## `jet-form-builder/editor-assets/before`
+Runs before adding the final scripts to the form edit page. At this point, JetFormBuilder has added the package scripts to the queue
 
 ### Parameters
 * $editor [`\Jet_Form_Builder\Admin\Editor`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/editor.php)
-* $handle `string` ('jet-form-builder-editor-package')
+* $handle `string` ('jet-form-builder-editor')
 
 ### Usage
 ```php
 add_action(
-	'jet-form-builder/editor-package/before',
+	'jet-form-builder/editor-assets/before',
 	/**
 	 * @var \Jet_Form_Builder\Admin\Editor $editor
          * @var string $handle
@@ -519,12 +520,131 @@ add_action(
 https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/editor.php#L350
 
 ## `jet-form-builder/editor-assets/after`
+Executed at the very end after adding all the scripts to the edit page of the form.
+
+### Parameters
+* $editor [`\Jet_Form_Builder\Admin\Editor`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/editor.php)
+* $handle `string` ('jet-form-builder-editor')
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/editor-assets/after',
+	/**
+	 * @var \Jet_Form_Builder\Admin\Editor $editor
+         * @var string $handle
+	 */
+	function( $editor, $handle ) {
+		// your code
+	},
+	10,
+	2
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/editor.php#L401
 
 ## `jet-form-builder/blocks/register`
+Runs after registering all main blocks, including the form block itself. On this hook, we can register a custom field for the form.
+
+### Parameters
+* $manager [`\Jet_Form_Builder\Blocks\Manager`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/manager.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/blocks/register',
+	/**
+	 * @var \Jet_Form_Builder\Blocks\Manager $manager
+	 */
+	function ( $manager ) {
+        // $manager->register_block_type( $block_instance );
+	}
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/manager.php#L97
 
 ## `jet-form-builder/custom-action/{$hook_name}`
+This hook is executed only if there is a Call Hook action form. With its help, you can perform any actions.
+But if your logic involves some complex operations that might cause an error, then you should throw `\Jet_Form_Builder\Exceptions\Action_Exception` in such cases.
+
+When an exception is thrown, the form interrupts further execution of actions.
+
+### Parameters
+* $request `array`
+* $handler [`\Jet_Form_Builder\Actions\Action_Handler`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/action-handler.php)
+
+### Usage
+_If hook name is: `test_action`_
+```php
+add_action(
+	'jet-form-builder/custom-action/test_action',
+	function ( $request, $handler ) {
+		if ( empty( $request['age'] ) ) {
+			/**
+			 * You can use one of the default statuses
+			 * 'success' => 'Form successfully submitted.',
+			 * 'failed' => 'There was an error trying to submit form. Please try again later.',
+			 * 'validation_failed' => 'One or more fields have an error. Please check and try again.',
+			 * 'captcha_failed' => 'Captcha validation failed',
+			 * 'invalid_email' => 'The e-mail address entered is invalid.',
+			 * 'empty_field' => 'The field is required.',
+			 * 'internal_error' => 'Internal server error. Please try again later.',
+			 * 'upload_max_files' => 'Maximum upload files limit is reached.',
+			 * 'upload_max_size' => 'Upload max size exceeded.',
+			 * 'upload_mime_types' => 'File type is not allowed.',
+			 */
+			throw new \Jet_Form_Builder\Exceptions\Action_Exception( 'empty_field' );
+		}
+
+		if ( absint( $request['age'] ) < 18 ) {
+			throw new \Jet_Form_Builder\Exceptions\Action_Exception( 'Your age is less than necessary' );
+		}
+
+		/**
+		 * If all checks are passed, you just need to do Nothing,
+		 * so that the form would continue its work or successfully complete it.
+		 *
+		 * In rare cases, you can interrupt the execution of the form with a successful status.
+		 */
+		if ( 199 === absint( $request['age'] ) ) {
+			// or throw new Action_Exception( 'success' );
+			throw ( new \Jet_Form_Builder\Exceptions\Action_Exception( 'Lucky!' ) )->dynamic_success();
+		}
+
+	},
+	10,
+	2
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/types/call-hook.php#L55
 
 ## `jet-fb/admin-pages/before-assets/{$current_page_slug}`
+Executed before adding scripts to the queue, and after registering them on the page for each JetFormBuilder child page.
+
+### Parameters
+* $manager [`\Jet_Form_Builder\Admin\Pages\Pages_Manager`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/pages/pages-manager.php)
+
+### Usage
+```php
+add_action(
+	'jet-fb/admin-pages/before-assets/jfb-settings',
+	/**
+	 * @var \Jet_Form_Builder\Admin\Pages\Pages_Manager $manager
+	 */
+	function ( $manager ) {
+		// your code
+	}
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/admin/pages/pages-manager.php#L147
 
 # Filters
 
