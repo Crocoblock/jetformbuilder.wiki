@@ -785,6 +785,62 @@ add_filter(
 ```
 
 ## `jet-form-builder/send-email/template-repeater`
+By default, the value of the repeater is returned in the form of a list, where all field values ​​are listed in each element. Here's an example of what it looks like:
+```
+1) text_field: some value;
+2) text_field: another value;
+```
+To change this behavior, you can write your own filter that generates a different template.
+
+### Parameters
+* $content `string` (By default empty string)
+* $items `array` (Repeater items)
+
+### Usage
+```php
+add_filter(
+	'jet-form-builder/send-email/template-repeater',
+	function ( string $content, array $items ) {
+
+		$index          = 0;
+		$separator      = "<br>";
+		$tab            = "&emsp;";
+		$repeater_label = 'Repeater Heading';
+
+		$rows = array();
+
+		$if_array = function ( $value ) {
+			return is_array( $value ) ? implode( ', ', $value ) : $value;
+		};
+
+		foreach ( $items as $item ) {
+			$item_data = array();
+
+			foreach ( $item as $key => $value ) {
+				$label = jet_fb_request_handler()->get_attr( $key, 'label', $key );
+
+				$item_data[] = sprintf( '%1$s: %2$s', $label, call_user_func( $if_array, $value ) );
+			}
+			$row = "Repeater Item " . ++ $index . $separator . $tab;
+			$row .= implode( $separator . $tab, $item_data );
+
+			$rows[] .= $row;
+		}
+
+		return ( $separator . $repeater_label . $separator . implode( $separator, $rows ) );
+	},
+	10, 3
+);
+```
+
+This code generates the following template:
+```
+Repeater Heading
+Repeater Item 1
+    text_field: some value
+Repeater Item 2
+    text_field: another value
+```
 
 ## `jet-form-builder/action/insert-post/modifiers` 
 
