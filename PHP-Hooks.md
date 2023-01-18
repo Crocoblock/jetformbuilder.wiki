@@ -26,7 +26,25 @@
   * [`jet-form-builder/custom-action/{$hook_name}`](#jet-form-buildercustom-actionhook_name)
   * [`jet-fb/admin-pages/before-assets/{$current_page_slug}`](#jet-fbadmin-pagesbefore-assetscurrent_page_slug)
 * [Filters](#filters)
+  * [`jet-form-builder/request-handler/request`](#jet-form-builderrequest-handlerrequest)
+  * [`jet-form-builder/form-handler/form-data`](#jet-form-builderform-handlerform-data)
+  * [`jet-form-builder/event-types`](#jet-form-builderevent-types)
+  * [`jet-form-builder/parsers-request/register`](#jet-form-builderparsers-requestregister)
+  * [`jet-form-builder/content-filters`](#jet-form-buildercontent-filters)
+  * [`jet-form-builder/content-constants`](#jet-form-buildercontent-constants)
+  * [`jet-form-builder/custom-macro`](#jet-form-buildercustom-macro)
+  * [`jet-form-builder/editor/hidden-field/config`](#jet-form-buildereditorhidden-fieldconfig)
+  * [`jet-form-builder/fields/hidden-field/value-cb`](jet-form-builderfieldshidden-fieldvalue-cb)
+  * [`jet-form-builder/fields/wysiwyg-field/config`](#jet-form-builderfieldswysiwyg-fieldconfig)
+  * [`jet-form-builder/send-email/template-repeater`](#jet-form-buildersend-emailtemplate-repeater)
+  * [`jet-form-builder/action/insert-post/modifiers`](#jet-form-builderactioninsert-postmodifiers)
+  * [`jet-form-builder/post-modifier/object-properties`](#jet-form-builderpost-modifierobject-properties)
   * [`jet-form-builder/action/insert-post/pre-check`](#jet-form-builderactioninsert-postpre-check)
+  * [`jet-form-builder/action/webhook/request-args`](#jet-form-builderactionwebhookrequest-args)
+  * [`jet-form-builder/action/webhook/request-url`](#jet-form-builderactionwebhookrequest-url)
+  * [`jet-form-builder/page-config/{$current_page_slug}`](#jet-form-builderpage-configcurrent_page_slug)
+  * [`jet-form-builder/render/{$field_type}/attributes`](#jet-form-builderrenderfield_typeattributes)
+
 
 # Actions
 
@@ -713,6 +731,58 @@ add_filter(
 
 ### Source
 https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/hidden-field.php#L97
+
+## `jet-form-builder/fields/wysiwyg-field/config`
+Should return an array with settings for the wp_editor function
+
+### Parameters
+* $settings `array` ([$settings param](https://developer.wordpress.org/reference/functions/wp_editor/#parameters))
+
+### Usage
+```php
+add_filter(
+	'jet-form-builder/fields/wysiwyg-field/config',
+	function ( $config ) {
+		/**
+		 * You can find a list of all available plugins as folder names
+		 * in wp-includes/js/tinymce/plugins
+		 */
+		$plugins         = array(
+			'colorpicker',
+			'textcolor',
+		);
+		$toolbar_buttons = array(
+			'|',
+			'fontselect',
+			'fontsizeselect',
+			'|',
+			'forecolor',
+			'backcolor'
+		);
+
+		$config['tinymce']['plugins']  .= ',' . implode( ',', $plugins );
+		$config['tinymce']['toolbar1'] .= ',' . implode( ',', $toolbar_buttons );
+		
+		// add button for upload images
+		$config['media_buttons']       = true;
+
+		// make wysiwyg responsive to paragraphs from Microsoft Word, Google Docs etc.
+		$config['tinymce'] = array_merge(
+			$config['tinymce'],
+			array(
+				'paste_as_text' => false,
+				'paste_auto_cleanup_on_paste' => false,
+				'paste_remove_spans' => false,
+				'paste_remove_styles' => false,
+				'paste_remove_styles_if_webkit' => false,
+				'paste_strip_class_attributes' => false,
+			)
+		);
+
+		return $config;
+	}
+);
+```
 
 ## `jet-form-builder/send-email/template-repeater`
 
