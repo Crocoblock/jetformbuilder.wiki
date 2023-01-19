@@ -1,6 +1,3 @@
-# Useful links
-[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/PHP-Hooks.md)
-
 # Table of Contents
 * [Actions](#actions)
   * [`jet-form-builder/before-init`](#jet-form-builderbefore-init)
@@ -867,5 +864,5 @@ https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/methods/
 
 ## `jet-form-builder/render/{$field_type}/attributes`
 
-
-
+# Useful links
+[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/PHP-Hooks.md)
