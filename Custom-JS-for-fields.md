@@ -1,6 +1,3 @@
-## Useful links
-[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/Custom-JS-for-fields.md)
-
 ## Table of Contents
 
 * [Introduction](#introduction)
@@ -217,3 +214,6 @@ add_action(
 	}
 );
 ```
+
+## Useful links
+[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/Custom-JS-for-fields.md)
