@@ -381,3 +381,6 @@ Result if `datetime_field` is filled with value "2022-10-22T17:49"
 ```
 1508683740000
 ```
+
+# Useful links
+[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/Frontend-Macros---Filters.md)
