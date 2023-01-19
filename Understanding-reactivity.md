@@ -1,6 +1,3 @@
-## Useful links
-[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/Understanding-reactivity.md)
-
 _Here we will talk about the approach to writing custom scripts for JetFormBuilder after version 3.0._
 
 ## What's the idea?
@@ -98,3 +95,7 @@ The `watch` method returns a function to delete this watcher that was added.
 
 ---
 This is the main idea on which all reactivity is based. It is used in Calculated Field, in Conditional Block, in multistep logic.
+
+
+## Useful links
+[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/Understanding-reactivity.md)
