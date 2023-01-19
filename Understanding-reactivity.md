@@ -1,3 +1,6 @@
+## Useful links
+[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/Understanding-reactivity.md)
+
 _Here we will talk about the approach to writing custom scripts for JetFormBuilder after version 3.0._
 
 ## What's the idea?
