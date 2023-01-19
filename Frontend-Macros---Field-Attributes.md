@@ -76,3 +76,6 @@ Returns an array of supported file extensions. Value from the option "Allow mime
 
 ### Supported form fields
 * **Media Field**
+
+# Useful links
+[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/Frontend-Macros---Field-Attributes.md)
