@@ -87,3 +87,6 @@ Filters the set of objects that will work with each field in the form, depending
 
 ### Source
 https://github.com/Crocoblock/jetformbuilder/blob/dev/custom-render-states/assets/src/frontend/main/signals/functions.js#L13-L24
+
+## Useful links
+[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/JS-Hooks.md)
