@@ -9,7 +9,7 @@
 * [What to choose](#what-to-choose)
 * [Enqueue script](#enqueue-script)
 
-#№ Introduction
+## Introduction
 Here I will try to give a universal example of how to write custom JS code for form fields. For example, I will take the code from one ish and rework it in a new way. After that we will see what is their difference.
 
 The task of the code is to limit the number of checkboxes to be selected.
