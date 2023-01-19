@@ -89,3 +89,5 @@ Getting the difference between dates in years.
 (%some_date_field|T% - %another_date_field|T%) / %CT::Year_In_Sec%
 ```
 
+# Useful links
+[:small_orange_diamond: View source of current page](https://raw.githubusercontent.com/wiki/Crocoblock/jetformbuilder/Frontend-Macros---External-Macros.md)
