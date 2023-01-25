@@ -829,7 +829,7 @@ add_filter(
 
 		return ( $separator . $repeater_label . $separator . implode( $separator, $rows ) );
 	},
-	10, 3
+	10, 2
 );
 ```
 
