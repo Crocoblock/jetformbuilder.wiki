@@ -474,7 +474,7 @@ add_action(
          * @var array $settings
 	 * @var \Jet_Form_Builder\Actions\Types\Base $action
 	 */
-	function( $action, $handler ) {
+	function( $response, $settings ) {
 		// your code
 	},
 	10,
