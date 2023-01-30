@@ -471,10 +471,10 @@ add_action(
 	'jet-form-builder/action/webhook/response',
 	/**
 	 * @var array $response
-         * @var array $settings
+	 * @var array $settings
 	 * @var \Jet_Form_Builder\Actions\Types\Base $action
 	 */
-	function( $response, $settings ) {
+	function( $response, $settings, $action ) {
 		// your code
 	},
 	10,
