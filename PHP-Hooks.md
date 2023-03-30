@@ -298,8 +298,45 @@ add_action(
 https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/methods/post-modification/base-post-action.php#L26
 
 ## `jet-form-builder/before-page-start`
-Executed before rendering the opening HTML tag of the page with the "jet-form-builder-page" class.\
-Currently in this hook we can change the scroll offset when going to the current page. (You must have the "Scroll to the top on page change" option enabled on the JetFormBuilder -> Settings page)
+Executed before rendering the opening HTML tag of the page with the `jet-form-builder-page` css-class.\
+Currently in this hook we can change the scroll offset when going to the current page. 
+
+> You must have the "Scroll to the top on page change" option enabled on the JetFormBuilder -> Settings page
+
+### Parameters
+* $break [`\Jet_Form_Builder\Form_Break`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/form-break.php)
+
+### Usage
+```php
+add_action(
+	'jet-form-builder/before-page-start',
+	/**
+	 * @var \Jet_Form_Builder\Form_Break $break
+	 */
+	function ( $break ) {
+		// Check form ID.
+		if ( 77 !== jet_fb_live()->form_id ) {
+			return;
+		}
+
+		/**
+		 * Depending on the order of the page, we can determine the offset.
+		 * The larger the offset, the higher the scroll will be
+		 */
+		switch ( $break->get_current() ) {
+			case 1:
+				$break->set_page_offset( 100 );
+				break;
+			case 2:
+				$break->set_page_offset( 0 );
+				break;
+		}
+	}
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/form-break.php#L210
 
 ## `jet-form-builder/before-start-form-row`
 It is executed before rendering the markup with the opening `div` tag for each field.\ 
