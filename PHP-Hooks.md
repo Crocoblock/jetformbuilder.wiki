@@ -11,6 +11,7 @@
   * [`jet-form-builder/actions/register`](#jet-form-builderactionsregister)
   * [`jet-form-builder/action/after-post-insert`](#jet-form-builderactionafter-post-insert)
   * [`jet-form-builder/action/after-post-update`](#jet-form-builderactionafter-post-update)
+  * [`jet-form-builder/before-page-start`](#jet-form-builderbefore-page-start)
   * [`jet-form-builder/before-start-form-row`](#jet-form-builderbefore-start-form-row)
   * [`jet-form-builder/after-start-form-row`](#jet-form-builderafter-start-form-row)
   * [`jet-form-builder/before-end-form-row`](#jet-form-builderbefore-end-form-row)
@@ -295,6 +296,10 @@ add_action(
 
 ### Source
 https://github.com/Crocoblock/jetformbuilder/blob/main/includes/actions/methods/post-modification/base-post-action.php#L26
+
+## `jet-form-builder/before-page-start`
+Executed before rendering the opening HTML tag of the page with the "jet-form-builder-page" class.\
+Currently in this hook we can change the scroll offset when going to the current page. (You must have the "Scroll to the top on page change" option enabled on the JetFormBuilder -> Settings page)
 
 ## `jet-form-builder/before-start-form-row`
 It is executed before rendering the markup with the opening `div` tag for each field.\ 
