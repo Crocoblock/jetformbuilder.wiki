@@ -16,6 +16,7 @@
   * [`jet-form-builder/after-start-form-row`](#jet-form-builderafter-start-form-row)
   * [`jet-form-builder/before-end-form-row`](#jet-form-builderbefore-end-form-row)
   * [`jet-form-builder/after-end-form-row`](#jet-form-builderafter-end-form-row)
+  * [`jet-form-builder/media-field/before-upload`](#jet-form-buildermedia-fieldbefore-upload)
   * [`jet-form-builder/inserted-attachment`](#jet-form-builderinserted-attachment)
   * [`jet-form-builder/gateways/register`](#jet-form-buildergatewaysregister)
   * [`jet-form-builder/gateways/before-send`](#jet-form-buildergatewaysbefore-send)
@@ -439,6 +440,40 @@ add_action(
 
 ### Source
 https://github.com/Crocoblock/jetformbuilder/blob/main/includes/blocks/types/base.php#L607
+
+## `jet-form-builder/media-field/before-upload`
+Runs before the image upload process begins
+
+### Parameters
+* $parser [`\Jet_Form_Builder\Request\Fields\Media_Field_Parser`](https://github.com/Crocoblock/jetformbuilder/blob/main/includes/request/fields/media-field-parser.php)
+
+### Usage
+_An example of how to allow guests to upload files_
+```php
+add_action(
+	'jet-form-builder/media-field/before-upload',
+	/**
+	 * @var \Jet_Form_Builder\Request\Fields\Media_Field_Parser $parser
+	 */
+	function ( $parser ) {
+		$class_name = $parser->get_context()->get_class_name();
+
+		// We need to add 'allow-insert-attachments' to the Advanced -> CSS Class Name option
+		if ( ! $class_name || false === strpos( $class_name, 'allow-insert-attachments' ) ) {
+			return;
+		}
+
+		$parser->get_context()->allow_for_guest();
+		$parser->get_context()->update_setting( 'insert_attachment', true );
+
+		// for second param you can use 'id', 'url' or 'both'
+		$parser->get_context()->update_setting( 'value_format', 'id' );
+	}
+);
+```
+
+### Source
+https://github.com/Crocoblock/jetformbuilder/blob/main/includes/request/fields/media-field-parser.php
 
 ## `jet-form-builder/inserted-attachment`
 Executed after adding an attachment, namely `wp_insert_attachment`
