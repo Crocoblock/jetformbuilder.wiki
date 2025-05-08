@@ -20,9 +20,16 @@
   * [`subYear`](#subyear)
   * [`setMin`](#setmin)
   * [`setHour`](#sethour)
-  * [`subDay`](#subday)
+  * [`setDay`](#setday)
   * [`setMonth`](#setmonth)
   * [`setYear`](#setyear)
+  * [`setMonth`](#setmonth)
+  * [`setYear`](#setyear)
+  * [`toMinuteInMs`](#tominuteinms)
+  * [`toHourInMs`](#tohourinms)
+  * [`toWeekInMs`](#toweekinms)
+  * [`toMonthInMs`](#tomonthinms)
+  * [`toYearInMs`](#toyearinms)
 
 # Introduction
 The filters listed below work on one main principle: take a value from a macro -> return the changed value.\
@@ -380,6 +387,56 @@ Macro string:
 Result if `datetime_field` is filled with value "2022-10-22T17:49"
 ```
 1508683740000
+```
+
+## toMinuteInMs
+Converts a number of minutes into milliseconds.
+
+### Example
+
+Macro string:
+```
+%minutes|toMinuteInMs%
+```
+
+## toHourInMs
+Converts a number of hours into milliseconds.
+
+### Example
+
+Macro string:
+```
+%hours|toHourInMs%
+```
+
+## toWeekInMs
+Converts a number of weeks into milliseconds.
+
+### Example
+
+Macro string:
+```
+%weeks|toWeekInMs%
+```
+
+## toMonthInMs
+Converts a number of months into milliseconds.
+
+### Example
+
+Macro string:
+```
+%months|toMonthInMs%
+```
+
+## toYearInMs
+Converts a number of years into milliseconds.
+
+### Example
+
+Macro string:
+```
+%years|toYearInMs%
 ```
 
 # Useful links
