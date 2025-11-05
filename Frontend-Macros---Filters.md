@@ -27,6 +27,7 @@
   * [`setYear`](#setyear)
   * [`toMinuteInMs`](#tominuteinms)
   * [`toHourInMs`](#tohourinms)
+  * [`toDayInMs`](#todayinms)
   * [`toWeekInMs`](#toweekinms)
   * [`toMonthInMs`](#tomonthinms)
   * [`toYearInMs`](#toyearinms)
@@ -117,19 +118,58 @@ Result if `time_field` is filled with value "17:49" and today is 2022-10-22. (To
 ```
 
 ## toDate
-Gets a timestamp from the macro and formats it according to the Date field format
+Formats the timestamp according to the Date Field format.
+
+### Arguments
+Optionally accepts `false` to use the user's local timezone instead of UTC (default: `true`).
+
+Using default UTC timezone:
+```
+%datetime_field|toDate%
+```
+
+Using local timezone:
+```
+%datetime_field|toDate(false)%
+```
 
 ### Example
 https://github.com/Crocoblock/jetformbuilder/wiki/Frontend-Macros---External-Macros#ctcurrentdate
 
 ## toDateTime
-Gets a timestamp from the macro and formats it according to the Datetime field format
+Formats the timestamp according to the Datetime Field format.
+
+### Arguments
+Optionally accepts `true` to use UTC timezone instead of the user's local timezone (default: `false` - local timezone).
+
+Using default local timezone:
+```
+%timestamp_field|toDateTime%
+```
+
+Using UTC timezone:
+```
+%timestamp_field|toDateTime(true)%
+```
 
 ### Example
 https://github.com/Crocoblock/jetformbuilder/wiki/Frontend-Macros---External-Macros#ctcurrentdate
 
 ## toTime
-Gets a timestamp from the macro and formats it according to the Time field format
+Formats the timestamp according to the Time Field format.
+
+### Arguments
+Optionally accepts `false` to use the user's local timezone instead of UTC (default: `true`).
+
+Using default UTC timezone:
+```
+%timestamp_field|toTime%
+```
+
+Using local timezone:
+```
+%timestamp_field|toTime(false)%
+```
 
 ### Example
 https://github.com/Crocoblock/jetformbuilder/wiki/Frontend-Macros---External-Macros#ctcurrentdate
@@ -407,6 +447,16 @@ Converts a number of hours into milliseconds.
 Macro string:
 ```
 %hours|toHourInMs%
+```
+
+## toDayInMs
+Converts a number of days into milliseconds.
+
+### Example
+
+Macro string:
+```
+%days|toDayInMs%
 ```
 
 ## toWeekInMs
